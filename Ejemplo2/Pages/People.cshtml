@@ -1,0 +1,149 @@
+@page
+@model Ejemplo2.Pages.PeopleModel
+@{
+    ViewData["Title"] = "Star Wars Characters";
+}
+
+<div class="container">
+    <h1 class="mb-4">@ViewData["Title"]</h1>
+
+    <!-- Search Form -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <form method="get">
+                <div class="input-group">
+                    <input type="text" name="searchTerm" value="@Model.SearchTerm" 
+                           class="form-control" placeholder="Search characters..." />
+                    <button class="btn btn-primary" type="submit">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                    @if (!string.IsNullOrEmpty(Model.SearchTerm))
+                    {
+                        <a href="/People" class="btn btn-secondary">Clear</a>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model.PersonResponse != null && Model.PersonResponse.Results.Any())
+    {
+        <!-- Results Summary -->
+        <div class="row mb-3">
+            <div class="col">
+                <p class="text-muted">
+                    @if (!string.IsNullOrEmpty(Model.SearchTerm))
+                    {
+                        <text>@Model.PersonResponse.Results.Count search results for "@Model.SearchTerm"</text>
+                    }
+                    else
+                    {
+                        <text>Showing page @Model.CurrentPage of Star Wars characters (Total: @Model.PersonResponse.Count)</text>
+                    }
+                </p>
+            </div>
+        </div>
+
+        <!-- Characters Grid -->
+        <div class="row">
+            @foreach (var person in Model.PersonResponse.Results)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">@person.Name</h5>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row">
+                                <dt class="col-sm-5">Height:</dt>
+                                <dd class="col-sm-7">@(person.Height == "unknown" ? "Unknown" : person.Height + " cm")</dd>
+                                
+                                <dt class="col-sm-5">Mass:</dt>
+                                <dd class="col-sm-7">@(person.Mass == "unknown" ? "Unknown" : person.Mass + " kg")</dd>
+                                
+                                <dt class="col-sm-5">Birth Year:</dt>
+                                <dd class="col-sm-7">@person.Birth_Year</dd>
+                                
+                                <dt class="col-sm-5">Gender:</dt>
+                                <dd class="col-sm-7">@person.Gender</dd>
+                                
+                                <dt class="col-sm-5">Hair Color:</dt>
+                                <dd class="col-sm-7">@person.Hair_Color</dd>
+                                
+                                <dt class="col-sm-5">Eye Color:</dt>
+                                <dd class="col-sm-7">@person.Eye_Color</dd>
+                            </dl>
+                        </div>
+                        <div class="card-footer">
+                            <a href="/PersonDetail?id=@GetPersonIdFromUrl(person.Url)" class="btn btn-sm btn-outline-primary">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Pagination -->
+        @if (string.IsNullOrEmpty(Model.SearchTerm))
+        {
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    @if (!string.IsNullOrEmpty(Model.PersonResponse.Previous))
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="/People?page=@(Model.CurrentPage - 1)">Previous</a>
+                        </li>
+                    }
+                    
+                    @for (int i = Math.Max(1, Model.CurrentPage - 2); i <= Math.Min(GetTotalPages(), Model.CurrentPage + 2); i++)
+                    {
+                        <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                            <a class="page-link" href="/People?page=@i">@i</a>
+                        </li>
+                    }
+                    
+                    @if (!string.IsNullOrEmpty(Model.PersonResponse.Next))
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="/People?page=@(Model.CurrentPage + 1)">Next</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info" role="alert">
+            @if (!string.IsNullOrEmpty(Model.SearchTerm))
+            {
+                <h4 class="alert-heading">No Results Found</h4>
+                <p>No characters found matching "@Model.SearchTerm". Try a different search term.</p>
+            }
+            else
+            {
+                <h4 class="alert-heading">No Data Available</h4>
+                <p>Unable to load Star Wars characters at this time. Please try again later.</p>
+            }
+        </div>
+    }
+</div>
+
+@functions {
+    private string GetPersonIdFromUrl(string url)
+    {
+        // Extract ID from URL like "https://swapi.dev/api/people/1/"
+        var segments = url.TrimEnd('/').Split('/');
+        return segments.Last();
+    }
+    
+    private int GetTotalPages()
+    {
+        if (Model.PersonResponse?.Count > 0)
+        {
+            return (int)Math.Ceiling(Model.PersonResponse.Count / 10.0);
+        }
+        return 1;
+    }
+}

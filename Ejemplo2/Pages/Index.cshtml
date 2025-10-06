@@ -1,0 +1,45 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="text-center mb-5">
+                    <h1 class="display-3 fw-light text-dark mb-4">Welcome to the League of Legends Universe</h1>
+                    <p class="lead text-muted fs-4">Explore champions from the Rift and beyond...</p>
+                </div>
+                
+                <!-- Main League of Legends Image -->
+                <div class="row justify-content-center mb-5">
+                    <div class="col-md-8">
+                        <div class="image-container position-relative">
+                            <img src="https://store-images.s-microsoft.com/image/apps.36727.14127010465288187.f9de4a96-0ee4-4da3-bf66-d4132b38c599.3a295a7f-8111-4af1-a656-6e38b7195edc?q=90&w=480&h=270" 
+                                 class="img-fluid rounded shadow-lg w-100" 
+                                 alt="League of Legends"
+                                 style="max-height: 400px; object-fit: cover;">
+                            <div class="image-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                                <div class="overlay-content text-center text-white">
+                                    <a href="/Champions" class="btn btn-warning btn-lg me-3 shadow">
+                                        <i class="bi bi-trophy"></i> Explore Champions
+                                    </a>
+                                    <a href="/ChampionManagement" class="btn btn-outline-light btn-lg shadow">
+                                        <i class="bi bi-database"></i> Manage Champions
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Cards -->
+                <div class="row g-4 mt-4">
+                    <div class="col-md-3">
+                        <div class="feature-card text-center p-4 h-100 bg-light rounded shadow-sm">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-search fs-1 text-primary"></i>
+                            </div>
+                            <h5 class="fw-bold mb

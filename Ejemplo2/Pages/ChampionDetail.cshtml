@@ -1,0 +1,247 @@
+@page
+@model Ejemplo2.Pages.ChampionDetailModel
+@{
+    ViewData["Title"] = Model.Champion?.Name ?? "Champion Not Found";
+}
+
+<div class="container">
+    @if (Model.NotFound || Model.Champion == null)
+    {
+        <div class="row">
+            <div class="col">
+                <div class="alert alert-warning" role="alert">
+                    <h4 class="alert-heading">Champion Not Found</h4>
+                    <p>The requested League of Legends champion could not be found.</p>
+                    <hr>
+                    <a href="/Champions" class="btn btn-primary">Back to Champions</a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row mb-3">
+            <div class="col">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/Champions">Champions</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">@Model.Champion.Name</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Champion Header with Splash Art -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="position-relative champion-splash-container">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/@(Model.Champion.Id)_0.jpg" 
+                         class="img-fluid w-100 champion-splash" alt="@Model.Champion.Name" 
+                         style="height: 300px; object-fit: cover; border-radius: 10px;">
+                    <div class="position-absolute bottom-0 start-0 p-4 text-white champion-overlay">
+                        <h1 class="display-4 fw-bold mb-1">@Model.Champion.Name</h1>
+                        <h3 class="mb-2">@Model.Champion.Title</h3>
+                        <div class="d-flex gap-2">
+                            @foreach (var tag in Model.Champion.Tags)
+                            {
+                                <span class="badge bg-primary fs-6">@tag</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Champion Information -->
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-header bg-dark text-white">
+                        <h4 class="mb-0"><i class="bi bi-info-circle"></i> Champion Information</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Basic Information</h5>
+                                <dl class="row">
+                                    <dt class="col-sm-4">Name:</dt>
+                                    <dd class="col-sm-8">@Model.Champion.Name</dd>
+                                    
+                                    <dt class="col-sm-4">Title:</dt>
+                                    <dd class="col-sm-8">@Model.Champion.Title</dd>
+                                    
+                                    <dt class="col-sm-4">Resource:</dt>
+                                    <dd class="col-sm-8">
+                                        <span class="badge bg-secondary">@Model.Champion.Partype</span>
+                                    </dd>
+                                    
+                                    <dt class="col-sm-4">Roles:</dt>
+                                    <dd class="col-sm-8">
+                                        @foreach (var tag in Model.Champion.Tags)
+                                        {
+                                            <span class="badge bg-primary me-1">@tag</span>
+                                        }
+                                    </dd>
+                                </dl>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Champion Ratings</h5>
+                                <dl class="row">
+                                    <dt class="col-sm-4">Attack:</dt>
+                                    <dd class="col-sm-8">
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-danger" style="width: @(Model.Champion.Info.Attack * 10)%">
+                                                @Model.Champion.Info.Attack/10
+                                            </div>
+                                        </div>
+                                    </dd>
+                                    
+                                    <dt class="col-sm-4">Defense:</dt>
+                                    <dd class="col-sm-8">
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-primary" style="width: @(Model.Champion.Info.Defense * 10)%">
+                                                @Model.Champion.Info.Defense/10
+                                            </div>
+                                        </div>
+                                    </dd>
+                                    
+                                    <dt class="col-sm-4">Magic:</dt>
+                                    <dd class="col-sm-8">
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-info" style="width: @(Model.Champion.Info.Magic * 10)%">
+                                                @Model.Champion.Info.Magic/10
+                                            </div>
+                                        </div>
+                                    </dd>
+                                    
+                                    <dt class="col-sm-4">Difficulty:</dt>
+                                    <dd class="col-sm-8">
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-warning" style="width: @(Model.Champion.Info.Difficulty * 10)%">
+                                                @Model.Champion.Info.Difficulty/10
+                                            </div>
+                                        </div>
+                                    </dd>
+                                </dl>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h5>Lore</h5>
+                                <p class="text-muted">@Model.Champion.Blurb</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Champion Stats -->
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Base Stats</h5>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row small">
+                            <dt class="col-6">Health:</dt>
+                            <dd class="col-6">@Model.Champion.Stats.Hp.ToString("F0")</dd>
+                            
+                            <dt class="col-6">Health/Level:</dt>
+                            <dd class="col-6">+@Model.Champion.Stats.Hpperlevel.ToString("F1")</dd>
+                            
+                            <dt class="col-6">Mana:</dt>
+                            <dd class="col-6">@Model.Champion.Stats.Mp.ToString("F0")</dd>
+                            
+                            <dt class="col-6">Mana/Level:</dt>
+                            <dd class="col-6">+@Model.Champion.Stats.Mpperlevel.ToString("F1")</dd>
+                            
+                            <dt class="col-6">Attack Damage:</dt>
+                            <dd class="col-6">@Model.Champion.Stats.Attackdamage.ToString("F0")</dd>
+                            
+                            <dt class="col-6">AD/Level:</dt>
+                            <dd class="col-6">+@Model.Champion.Stats.Attackdamageperlevel.ToString("F1")</dd>
+                            
+                            <dt class="col-6">Attack Speed:</dt>
+                            <dd class="col-6">@Model.Champion.Stats.Attackspeed.ToString("F3")</dd>
+                            
+                            <dt class="col-6">AS/Level:</dt>
+                            <dd class="col-6">+@Model.Champion.Stats.Attackspeedperlevel.ToString("F1")%</dd>
+                            
+                            <dt class="col-6">Armor:</dt>
+                            <dd class="col-6">@Model.Champion.Stats.Armor.ToString("F0")</dd>
+                            
+                            <dt class="col-6">Armor/Level:</dt>
+                            <dd class="col-6">+@Model.Champion.Stats.Armorperlevel.ToString("F1")</dd>
+                            
+                            <dt class="col-6">Magic Resist:</dt>
+                            <dd class="col-6">@Model.Champion.Stats.Spellblock.ToString("F0")</dd>
+                            
+                            <dt class="col-6">MR/Level:</dt>
+                            <dd class="col-6">+@Model.Champion.Stats.Spellblockperlevel.ToString("F1")</dd>
+                            
+                            <dt class="col-6">Movement Speed:</dt>
+                            <dd class="col-6">@Model.Champion.Stats.Movespeed.ToString("F0")</dd>
+                            
+                            <dt class="col-6">Attack Range:</dt>
+                            <dd class="col-6">@Model.Champion.Stats.Attackrange.ToString("F0")</dd>
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0"><i class="bi bi-image"></i> Champion Portrait</h6>
+                    </div>
+                    <div class="card-body text-center">
+                        <img src="https://ddragon.leagueoflegends.com/cdn/14.18.1/img/champion/@Model.Champion.Image.Full" 
+                             class="img-fluid rounded" alt="@Model.Champion.Name" style="max-width: 120px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col">
+                <a href="/Champions" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Champions
+                </a>
+                <a href="/ChampionManagement" class="btn btn-primary ms-2">
+                    <i class="bi bi-list"></i> Manage Champions
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .champion-splash-container {
+        overflow: hidden;
+        border-radius: 10px;
+    }
+    
+    .champion-splash {
+        transition: transform 0.3s ease;
+    }
+    
+    .champion-splash:hover {
+        transform: scale(1.05);
+    }
+    
+    .champion-overlay {
+        background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+        border-radius: 0 0 10px 10px;
+    }
+    
+    .progress {
+        background-color: #e9ecef;
+    }
+    
+    .progress-bar {
+        color: white;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>

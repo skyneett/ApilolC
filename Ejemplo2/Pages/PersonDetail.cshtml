@@ -1,0 +1,171 @@
+@page
+@model Ejemplo2.Pages.PersonDetailModel
+@{
+    ViewData["Title"] = Model.Person?.Name ?? "Character Not Found";
+}
+
+<div class="container">
+    @if (Model.NotFound || Model.Person == null)
+    {
+        <div class="row">
+            <div class="col">
+                <div class="alert alert-warning" role="alert">
+                    <h4 class="alert-heading">Character Not Found</h4>
+                    <p>The requested Star Wars character could not be found.</p>
+                    <hr>
+                    <a href="/People" class="btn btn-primary">Back to Characters</a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row mb-3">
+            <div class="col">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/People">Characters</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">@Model.Person.Name</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h1 class="card-title mb-0">@Model.Person.Name</h1>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Physical Characteristics</h5>
+                                <dl class="row">
+                                    <dt class="col-sm-4">Height:</dt>
+                                    <dd class="col-sm-8">@(Model.Person.Height == "unknown" ? "Unknown" : Model.Person.Height + " cm")</dd>
+                                    
+                                    <dt class="col-sm-4">Mass:</dt>
+                                    <dd class="col-sm-8">@(Model.Person.Mass == "unknown" ? "Unknown" : Model.Person.Mass + " kg")</dd>
+                                    
+                                    <dt class="col-sm-4">Hair Color:</dt>
+                                    <dd class="col-sm-8">@Model.Person.Hair_Color</dd>
+                                    
+                                    <dt class="col-sm-4">Skin Color:</dt>
+                                    <dd class="col-sm-8">@Model.Person.Skin_Color</dd>
+                                    
+                                    <dt class="col-sm-4">Eye Color:</dt>
+                                    <dd class="col-sm-8">@Model.Person.Eye_Color</dd>
+                                </dl>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Personal Information</h5>
+                                <dl class="row">
+                                    <dt class="col-sm-4">Birth Year:</dt>
+                                    <dd class="col-sm-8">@Model.Person.Birth_Year</dd>
+                                    
+                                    <dt class="col-sm-4">Gender:</dt>
+                                    <dd class="col-sm-8">@Model.Person.Gender</dd>
+                                    
+                                    <dt class="col-sm-4">Homeworld:</dt>
+                                    <dd class="col-sm-8">
+                                        @if (!string.IsNullOrEmpty(Model.Person.Homeworld))
+                                        {
+                                            <span class="badge bg-secondary">Planet</span>
+                                        }
+                                        else
+                                        {
+                                            <span>Unknown</span>
+                                        }
+                                    </dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Appearances</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.Person.Films.Any())
+                        {
+                            <h6>Films</h6>
+                            <div class="mb-3">
+                                @foreach (var film in Model.Person.Films)
+                                {
+                                    <span class="badge bg-warning text-dark me-1 mb-1">Film</span>
+                                }
+                                <small class="text-muted d-block">@Model.Person.Films.Count film(s)</small>
+                            </div>
+                        }
+                        
+                        @if (Model.Person.Vehicles.Any())
+                        {
+                            <h6>Vehicles</h6>
+                            <div class="mb-3">
+                                @foreach (var vehicle in Model.Person.Vehicles)
+                                {
+                                    <span class="badge bg-success me-1 mb-1">Vehicle</span>
+                                }
+                                <small class="text-muted d-block">@Model.Person.Vehicles.Count vehicle(s)</small>
+                            </div>
+                        }
+                        
+                        @if (Model.Person.Starships.Any())
+                        {
+                            <h6>Starships</h6>
+                            <div class="mb-3">
+                                @foreach (var starship in Model.Person.Starships)
+                                {
+                                    <span class="badge bg-info me-1 mb-1">Starship</span>
+                                }
+                                <small class="text-muted d-block">@Model.Person.Starships.Count starship(s)</small>
+                            </div>
+                        }
+                        
+                        @if (Model.Person.Species.Any())
+                        {
+                            <h6>Species</h6>
+                            <div class="mb-3">
+                                @foreach (var species in Model.Person.Species)
+                                {
+                                    <span class="badge bg-dark me-1 mb-1">Species</span>
+                                }
+                                <small class="text-muted d-block">@Model.Person.Species.Count species</small>
+                            </div>
+                        }
+                        
+                        @if (!Model.Person.Films.Any() && !Model.Person.Vehicles.Any() && !Model.Person.Starships.Any() && !Model.Person.Species.Any())
+                        {
+                            <p class="text-muted">No additional information available.</p>
+                        }
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="card-title mb-0">Metadata</h6>
+                    </div>
+                    <div class="card-body">
+                        <small class="text-muted">
+                            <strong>Created:</strong> @Model.Person.Created.ToString("yyyy-MM-dd")<br>
+                            <strong>Last Edited:</strong> @Model.Person.Edited.ToString("yyyy-MM-dd")
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col">
+                <a href="/People" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Characters
+                </a>
+            </div>
+        </div>
+    }
+</div>

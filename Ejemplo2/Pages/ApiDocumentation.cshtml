@@ -1,0 +1,126 @@
+@page
+@model ApiDocumentationModel
+@{
+    ViewData["Title"] = "API Documentation";
+}
+
+<div class="container">
+    <h1 class="mb-4">@ViewData["Title"]</h1>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Star Wars API Endpoints</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        This application provides both web pages and RESTful API endpoints to access Star Wars character data from SWAPI.
+                    </p>
+                    
+                    <h5 class="mt-4">Available Endpoints</h5>
+                    
+                    <div class="mt-3">
+                        <h6><span class="badge bg-success">GET</span> /api/StarWars/people</h6>
+                        <p>Get all Star Wars characters with pagination support.</p>
+                        <p><strong>Parameters:</strong></p>
+                        <ul>
+                            <li><code>page</code> (optional): Page number (default: 1)</li>
+                        </ul>
+                        <p><strong>Example:</strong> <code>/api/StarWars/people?page=2</code></p>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <h6><span class="badge bg-success">GET</span> /api/StarWars/people/{id}</h6>
+                        <p>Get a specific Star Wars character by ID.</p>
+                        <p><strong>Parameters:</strong></p>
+                        <ul>
+                            <li><code>id</code>: Character ID (1-83)</li>
+                        </ul>
+                        <p><strong>Example:</strong> <code>/api/StarWars/people/1</code></p>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <h6><span class="badge bg-success">GET</span> /api/StarWars/people/search</h6>
+                        <p>Search for Star Wars characters by name or keyword.</p>
+                        <p><strong>Parameters:</strong></p>
+                        <ul>
+                            <li><code>query</code>: Search term</li>
+                        </ul>
+                        <p><strong>Example:</strong> <code>/api/StarWars/people/search?query=luke</code></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Response Format</h5>
+                </div>
+                <div class="card-body">
+                    <p>All API endpoints return JSON data. Here's an example of a character object:</p>
+                    <pre class="bg-light p-3"><code>{
+  "name": "Luke Skywalker",
+  "height": "172",
+  "mass": "77",
+  "hair_color": "blond",
+  "skin_color": "fair",
+  "eye_color": "blue",
+  "birth_year": "19BBY",
+  "gender": "male",
+  "homeworld": "https://swapi.dev/api/planets/1/",
+  "films": [
+    "https://swapi.dev/api/films/1/",
+    "https://swapi.dev/api/films/2/",
+    "https://swapi.dev/api/films/3/",
+    "https://swapi.dev/api/films/6/"
+  ],
+  "species": [],
+  "vehicles": [
+    "https://swapi.dev/api/vehicles/14/",
+    "https://swapi.dev/api/vehicles/30/"
+  ],
+  "starships": [
+    "https://swapi.dev/api/starships/12/",
+    "https://swapi.dev/api/starships/22/"
+  ],
+  "created": "2014-12-09T13:50:51.644000Z",
+  "edited": "2014-12-20T21:17:56.891000Z",
+  "url": "https://swapi.dev/api/people/1/"
+}</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Quick Test</h5>
+                </div>
+                <div class="card-body">
+                    <p>Try these endpoints directly:</p>
+                    <div class="d-grid gap-2">
+                        <a href="/api/StarWars/people" class="btn btn-outline-primary btn-sm" target="_blank">
+                            Get All Characters
+                        </a>
+                        <a href="/api/StarWars/people/1" class="btn btn-outline-primary btn-sm" target="_blank">
+                            Get Luke Skywalker
+                        </a>
+                        <a href="/api/StarWars/people/search?query=vader" class="btn btn-outline-primary btn-sm" target="_blank">
+                            Search for "vader"
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-header bg-warning text-dark">
+                    <h6 class="mb-0">Web Interface</h6>
+                </div>
+                <div class="card-body">
+                    <p>Prefer a visual interface? Use our web pages:</p>
+                    <a href="/People" class="btn btn-warning">Browse Characters</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
